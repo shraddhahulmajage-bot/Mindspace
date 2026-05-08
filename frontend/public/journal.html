@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mindspace | Reflective Journal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; overflow-x: hidden; }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .pro-card { border: 1px solid rgba(0,0,0,0.05); background: white; border-radius: 2rem; overflow: hidden; }
+        
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 100; opacity: 0; pointer-events: none; transition: all 0.3s ease; }
+        .sidebar-panel { position: fixed; top: 0; left: -320px; width: 320px; height: 100vh; background: white; z-index: 101; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 20px 0 60px -10px rgba(0,0,0,0.1); border-right: 1px solid rgba(0,0,0,0.05); }
+        .sidebar-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+        .sidebar-open .sidebar-panel { left: 0; }
+        
+        .nav-item { display: flex; items-center: center; gap: 1rem; padding: 1rem 1.5rem; border-radius: 1rem; transition: all 0.2s; font-size: 0.875rem; font-weight: 600; color: #64748b; }
+        .nav-item:hover { background: #f1f5f9; color: #0d9488; }
+        .nav-item.active { background: #0d9488; color: white; box-shadow: 0 10px 20px -5px rgba(13, 148, 136, 0.3); }
+
+        #journal-editor:empty:before { content: attr(placeholder); color: #cbd5e1; pointer-events: none; }
+        #journal-editor img { max-width: 100%; border-radius: 1.5rem; margin: 1.5rem 0; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 10px; }
+    </style>
+</head>
+<body>
+    <!-- Professional Sidebar Menu -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar-panel" class="sidebar-panel flex flex-col">
+        <div class="p-8 border-b border-slate-50 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center shadow-lg shadow-teal-600/20">
+                    <span class="material-symbols-outlined text-white">spa</span>
+                </div>
+                <span class="text-xl font-black tracking-tighter text-slate-900">Mindspace</span>
+            </div>
+            <button id="close-sidebar" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center transition-all">
+                <span class="material-symbols-outlined text-slate-400 text-lg">close</span>
+            </button>
+        </div>
+        <div class="flex-grow p-6 space-y-2">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 ml-2">Core Portals</p>
+            <a href="/dashboard" class="nav-item"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+            <a href="/journal" class="nav-item active"><span class="material-symbols-outlined">auto_stories</span> Journaling</a>
+            <a href="/tools" class="nav-item"><span class="material-symbols-outlined">grid_view</span> Wellness Sanctuary</a>
+            <a href="/chat" class="nav-item"><span class="material-symbols-outlined">smart_toy</span> AI Therapy</a>
+        </div>
+        <div class="p-6 border-t border-slate-50">
+            <button class="w-full flex items-center gap-3 p-4 rounded-2xl bg-slate-900 text-white text-xs font-black uppercase tracking-widest logout-btn">
+                <span class="material-symbols-outlined text-sm">logout</span> Secure Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Top Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center px-8 py-3 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-6">
+                <button id="open-sidebar" class="w-10 h-10 rounded-xl hover:bg-slate-50 flex items-center justify-center group">
+                    <span class="material-symbols-outlined text-slate-900 group-hover:scale-110 transition-transform">menu</span>
+                </button>
+                <a href="/dashboard" class="flex items-center gap-2 group">
+                    <span class="text-xl font-black tracking-tighter text-slate-900">Mindspace</span>
+                </a>
+            </div>
+            <a href="tel:988" class="bg-red-50 text-red-600 px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-widest border border-red-100 hover:bg-red-100 transition-all">SOS 988</a>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-20 px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <aside class="lg:col-span-3 space-y-8">
+            <div class="pro-card p-6 bg-slate-50 border-none">
+                <h3 class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2"><span class="material-symbols-outlined text-sm">calendar_month</span> Selected Date</h3>
+                <div id="calendar-days" class="grid grid-cols-7 gap-1"></div>
+            </div>
+            <div class="pro-card p-6 min-h-[400px] flex flex-col">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-[10px] font-black uppercase tracking-widest text-slate-400">History</h3>
+                    <span id="entry-count-badge" class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-600 text-[9px] font-black">0</span>
+                </div>
+                <div id="past-entries-container" class="flex-grow overflow-y-auto custom-scrollbar space-y-4"></div>
+            </div>
+        </aside>
+
+        <section class="lg:col-span-6 space-y-8">
+            <div class="pro-card p-10 shadow-2xl relative min-h-[600px] flex flex-col">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 mb-10">
+                    <div class="flex-grow w-full">
+                        <input type="text" id="journal-title-input" class="w-full bg-transparent border-none p-0 text-3xl font-black placeholder:text-slate-200 focus:ring-0" placeholder="Untitled Reflection...">
+                        <p id="current-date-display" class="text-[10px] font-black text-teal-600 uppercase tracking-widest mt-2">Loading today...</p>
+                    </div>
+                </div>
+                <div id="journal-editor" contenteditable="true" class="flex-grow outline-none text-slate-600 font-medium text-lg min-h-[400px]" placeholder="How does your heart feel today? Speak freely..."></div>
+                <div class="mt-8 pt-8 border-t border-slate-50 flex justify-between items-center">
+                    <span id="word-count" class="text-[10px] font-black text-slate-300 uppercase tracking-widest">0 Words</span>
+                    <button id="save-journal-btn" class="bg-teal-600 text-white px-8 py-3.5 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-teal-600/20">Save Reflection</button>
+                </div>
+            </div>
+        </section>
+
+        <aside class="lg:col-span-3 space-y-8">
+            <div class="pro-card p-8 bg-slate-900 text-white shadow-2xl shadow-slate-900/20">
+                <div class="flex items-center gap-3 mb-8"><span class="material-symbols-outlined text-teal-400">auto_awesome</span><h3 class="text-xs font-black uppercase tracking-widest">Neural Report</h3></div>
+                <div id="report-content" class="space-y-6"><p class="text-[10px] text-slate-400 font-medium italic">Your emotional trajectory analysis will appear here.</p></div>
+                <button id="generate-journal-report" class="w-full mt-8 py-4 bg-white/10 hover:bg-white/20 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all">Generate Analysis</button>
+            </div>
+        </aside>
+    </main>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/journal.js"></script>
+</body>
+</html>

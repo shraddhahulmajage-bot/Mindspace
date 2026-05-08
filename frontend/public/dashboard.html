@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mindspace | Elite Wellness Sanctuary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f8fafc; color: #1e293b; overflow-x: hidden; }
+        .glass-nav { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .pro-card { transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); border: 1px solid rgba(0,0,0,0.05); background: white; border-radius: 2rem; overflow: hidden; }
+        .pro-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08); }
+        
+        /* Sidebar Styles */
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 100; opacity: 0; pointer-events: none; transition: all 0.3s ease; }
+        .sidebar-panel { position: fixed; top: 0; left: -320px; width: 320px; height: 100vh; background: white; z-index: 101; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 20px 0 60px -10px rgba(0,0,0,0.1); border-right: 1px solid rgba(0,0,0,0.05); }
+        .sidebar-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+        .sidebar-open .sidebar-panel { left: 0; }
+        
+        .nav-item { display: flex; items-center: center; gap: 1rem; padding: 1rem 1.5rem; border-radius: 1rem; transition: all 0.2s; font-size: 0.875rem; font-weight: 600; color: #64748b; }
+        .nav-item:hover { background: #f1f5f9; color: #0d9488; }
+        .nav-item.active { background: #0d9488; color: white; box-shadow: 0 10px 20px -5px rgba(13, 148, 136, 0.3); }
+        
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="selection:bg-teal-100">
+    <!-- Professional Sidebar Menu -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar-panel" class="sidebar-panel flex flex-col">
+        <div class="p-8 border-b border-slate-50 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center shadow-lg shadow-teal-600/20">
+                    <span class="material-symbols-outlined text-white">spa</span>
+                </div>
+                <span class="text-xl font-black tracking-tighter text-slate-900">Mindspace</span>
+            </div>
+            <button id="close-sidebar" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center transition-all">
+                <span class="material-symbols-outlined text-slate-400 text-lg">close</span>
+            </button>
+        </div>
+        
+        <div class="flex-grow p-6 space-y-2">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 ml-2">Core Portals</p>
+            <a href="/dashboard" class="nav-item active"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+            <a href="/journal" class="nav-item"><span class="material-symbols-outlined">auto_stories</span> Journaling</a>
+            <a href="/tools" class="nav-item"><span class="material-symbols-outlined">grid_view</span> Wellness Sanctuary</a>
+            <a href="/chat" class="nav-item"><span class="material-symbols-outlined">smart_toy</span> AI Therapy</a>
+            
+            <div class="pt-8">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 ml-2">Personal Growth</p>
+                <a href="/quiz" class="nav-item"><span class="material-symbols-outlined">psychology_alt</span> Resilience Quiz</a>
+                <a href="#" class="nav-item"><span class="material-symbols-outlined">monitoring</span> Insights & Stats</a>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-slate-50">
+            <button class="w-full flex items-center gap-3 p-4 rounded-2xl bg-slate-900 text-white text-xs font-black uppercase tracking-widest shadow-xl shadow-slate-900/10 hover:brightness-110 transition-all logout-btn">
+                <span class="material-symbols-outlined text-sm">logout</span> Secure Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Top Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center px-8 py-3 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-6">
+                <button id="open-sidebar" class="w-10 h-10 rounded-xl hover:bg-slate-50 flex items-center justify-center transition-all group">
+                    <span class="material-symbols-outlined text-slate-900 group-hover:scale-110 transition-transform">menu</span>
+                </button>
+                <a href="/dashboard" class="flex items-center gap-2 group">
+                    <span class="text-xl font-black tracking-tighter text-slate-900">Mindspace</span>
+                </a>
+            </div>
+            
+            <div class="flex items-center gap-6">
+                <nav class="hidden md:flex items-center gap-8 mr-6 border-r border-slate-100 pr-8">
+                    <a href="/dashboard" class="text-[10px] font-black uppercase tracking-widest text-teal-600">Home</a>
+                    <a href="/journal" class="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-teal-600">Journal</a>
+                    <a href="/tools" class="text-[10px] font-black uppercase tracking-widest text-slate-400 hover:text-teal-600">Tools</a>
+                </nav>
+                <a href="tel:988" class="flex items-center gap-2 bg-red-50 text-red-600 px-4 py-2 rounded-full text-[9px] font-black uppercase tracking-widest border border-red-100 hover:bg-red-100 transition-all">
+                    <span class="material-symbols-outlined text-xs">emergency</span> SOS 988
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-20 px-8 max-w-7xl mx-auto">
+        <!-- Dynamic Greeting -->
+        <div class="mb-10">
+            <h1 id="greeting-title" class="text-5xl font-black tracking-tighter text-slate-900 mb-2">Hello, Friend</h1>
+            <p class="text-slate-500 text-lg font-medium">Your sanctuary is ready for today's journey.</p>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+            <!-- Compact Journey Stats -->
+            <div class="lg:col-span-5 pro-card p-6 bg-teal-600 text-white flex items-center justify-between shadow-xl shadow-teal-600/20">
+                <div class="flex items-center gap-5">
+                    <div class="relative w-20 h-20">
+                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                            <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="3"></circle>
+                            <circle id="streak-progress-ring" cx="18" cy="18" r="16" fill="none" stroke="white" stroke-width="3" stroke-dasharray="0, 100" stroke-linecap="round"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <span id="streak-days" class="text-2xl font-black">0</span>
+                            <span class="text-[7px] font-black uppercase tracking-widest opacity-60 leading-none">Days</span>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-widest mb-1">Your Journey</h4>
+                        <div class="flex items-center gap-3">
+                            <span id="user-xp" class="text-lg font-black tracking-tighter">0 XP</span>
+                            <span id="user-level" class="text-[9px] font-black bg-white/10 px-2 py-0.5 rounded-full uppercase">Lvl 1</span>
+                        </div>
+                        <p id="streak-message" class="text-[9px] font-bold opacity-70 mt-1 max-w-[150px]">Resilience is built one day at a time.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Compact Neural Lens -->
+            <div class="lg:col-span-7 pro-card bg-slate-900 text-white flex items-center justify-between p-6 overflow-hidden">
+                <div class="flex items-center gap-6">
+                    <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center group cursor-pointer" id="start-camera-btn">
+                        <span class="material-symbols-outlined text-white text-2xl group-hover:scale-110 transition-transform">videocam</span>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-black uppercase tracking-widest mb-1">Neural Stress Lens</h4>
+                        <p class="text-[10px] text-slate-500 font-bold max-w-[200px]">Real-time expression analysis for somatic diagnostics.</p>
+                    </div>
+                </div>
+                
+                <div id="camera-container" class="hidden relative flex flex-col md:flex-row items-center gap-8 mb-12">
+                    <div class="relative w-full max-w-2xl aspect-video rounded-[3rem] overflow-hidden border-4 border-white shadow-2xl bg-slate-800 flex items-center justify-center">
+                        <video id="video" class="w-full h-full object-cover" autoplay playsinline muted></video>
+                        <canvas id="overlay-canvas" class="absolute inset-0 pointer-events-none"></canvas>
+                        <div id="camera-placeholder" class="hidden flex flex-col items-center gap-2 text-slate-500">
+                            <span class="material-symbols-outlined text-4xl">no_photography</span>
+                            <p class="text-[8px] font-black uppercase">Camera Restricted</p>
+                            <button id="retry-camera-btn" class="mt-2 px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-[7px] font-black uppercase tracking-widest hover:bg-white/10 transition-all">Retry Access</button>
+                        </div>
+                        <button id="force-camera-btn" class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-slate-900/40 backdrop-blur-sm group transition-all">
+                            <div class="w-12 h-12 rounded-full bg-teal-600 flex items-center justify-center shadow-2xl group-hover:scale-110 transition-all">
+                                <span class="material-symbols-outlined text-white text-xl">videocam</span>
+                            </div>
+                            <span class="mt-3 text-[7px] font-black uppercase tracking-widest text-white">Enable Live Lens</span>
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <button id="analyze-btn" class="bg-teal-600 text-white px-6 py-2.5 rounded-full text-[9px] font-black uppercase tracking-widest hover:brightness-110 transition-all">Deep Analyze</button>
+                        <input type="file" id="manual-upload" class="hidden" accept="image/*">
+                        <button id="upload-btn" class="bg-white/10 text-white border border-white/10 px-6 py-2.5 rounded-full text-[9px] font-black uppercase tracking-widest hover:bg-white/20 transition-all">Upload Photo</button>
+                        <button id="stop-camera-btn" class="text-slate-500 hover:text-white transition-colors text-[9px] font-black uppercase tracking-widest">Disable Lens</button>
+                    </div>
+                </div>
+                <canvas id="canvas" class="hidden"></canvas>
+            </div>
+        </div>
+
+        <!-- Mindspace Impact Section -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20">
+            <div class="lg:col-span-7 relative h-[450px] rounded-[3rem] overflow-hidden group shadow-2xl">
+                <img src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=1200&q=80" 
+                     class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000" alt="Counselor Supporting Youth">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/10 to-transparent"></div>
+                <div class="absolute bottom-10 left-10 right-10">
+                    <span class="inline-block px-3 py-1 bg-teal-500 text-white rounded-full text-[9px] font-black uppercase tracking-widest mb-4">Empathetic Guidance</span>
+                    <h3 class="text-3xl font-black text-white tracking-tight mb-4 leading-tight">A Safe Space for Every Heavy Thought.</h3>
+                    <p class="text-slate-300 text-sm font-medium max-w-lg leading-relaxed">Mindspace transforms clinical counselor frameworks into a 24/7 digital sanctuary.</p>
+                </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+                <h2 class="text-3xl font-black tracking-tighter text-slate-900 mb-8">Why Mindspace <span class="text-teal-600">Works.</span></h2>
+                <div class="pro-card p-6 bg-slate-50 border-none">
+                    <h4 class="font-black text-sm uppercase tracking-widest mb-2">Cognitive Resilience</h4>
+                    <p class="text-xs text-slate-500 font-medium leading-relaxed">Shown to reduce cortisol spikes by up to 34% in high-stress environments.</p>
+                </div>
+                <div class="pro-card p-6 bg-slate-50 border-none">
+                    <h4 class="font-black text-sm uppercase tracking-widest mb-2">Digital Sanctuary</h4>
+                    <p class="text-xs text-slate-500 font-medium leading-relaxed">Fully encrypted space for absolute emotional safety and data privacy.</p>
+                </div>
+                <div class="pro-card p-6 bg-slate-50 border-none">
+                    <h4 class="font-black text-sm uppercase tracking-widest mb-2">AI-Led Guidance</h4>
+                    <p class="text-xs text-slate-500 font-medium leading-relaxed">Instant empathetic insights 24/7—no waiting for clinical appointments.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="space-y-20 pt-10 border-t border-slate-100">
+            <section>
+                <div class="flex justify-between items-end mb-8">
+                    <div>
+                        <h2 class="text-2xl font-black tracking-tighter flex items-center gap-3">Community Impact</h2>
+                        <p class="text-[10px] font-black uppercase tracking-widest text-slate-400">Voices from the sanctuary</p>
+                    </div>
+                    <div class="px-4 py-2 bg-slate-100 rounded-full flex items-center gap-2">
+                        <span class="material-symbols-outlined text-teal-600 text-sm">visibility</span>
+                        <span class="text-[9px] font-black uppercase tracking-widest">1.2k+ Views today</span>
+                    </div>
+                </div>
+                <div id="community-reviews-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </section>
+
+            <section class="pb-10">
+                <div class="pro-card p-10 bg-slate-900 text-white relative overflow-hidden">
+                    <div class="absolute top-[-20%] right-[-10%] w-64 h-64 bg-teal-600/20 rounded-full blur-[100px]"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-10">
+                        <div class="max-w-xl">
+                            <h3 class="text-2xl font-black tracking-tight mb-4">Your Recent Experience</h3>
+                            <p id="user-experience-display" class="text-slate-400 text-lg font-medium leading-relaxed italic">"Loading your last reflection..."</p>
+                        </div>
+                        <div class="shrink-0">
+                            <button id="open-feedback-btn" class="px-8 py-4 bg-teal-600 text-white rounded-full font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-xl shadow-teal-600/20">Provide Feedback</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="text-2xl font-black tracking-tighter mb-8 flex items-center gap-3">Curated Protocols</h2>
+                <div id="curated-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </section>
+        </div>
+    </main>
+    
+    <!-- Feedback Modal -->
+    <div id="feedback-modal" class="modal flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-xl fixed inset-0 z-[100] hidden">
+        <div class="pro-card p-10 bg-white max-w-lg w-full relative shadow-3xl">
+            <button id="close-feedback-modal" class="absolute top-8 right-8 text-slate-400 hover:text-slate-900 transition-all">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="mb-8">
+                <h3 class="text-3xl font-black tracking-tighter text-slate-900 mb-2">Provide Feedback</h3>
+                <p class="text-slate-500 text-sm font-medium">Help us evolve your digital sanctuary.</p>
+            </div>
+            
+            <form id="feedback-form" class="space-y-6">
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Overall Experience</label>
+                    <select id="feedback-experience" class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-100 focus:ring-2 focus:ring-teal-600/20 text-slate-900 font-bold transition-all">
+                        <option value="Excellent">Excellent - Life Changing</option>
+                        <option value="Good">Good - Very Helpful</option>
+                        <option value="Neutral">Neutral - Getting There</option>
+                        <option value="Poor">Poor - Needs Improvement</option>
+                    </select>
+                </div>
+                
+                <div class="space-y-2">
+                    <label class="text-[10px] font-black uppercase tracking-widest text-slate-400 ml-1">Detailed Reflection</label>
+                    <textarea id="feedback-comments" rows="4" placeholder="How has Mindspace impacted your journey?" 
+                        class="w-full px-6 py-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-100 focus:ring-2 focus:ring-teal-600/20 text-slate-900 font-medium transition-all"></textarea>
+                </div>
+                
+                <button type="submit" id="submit-feedback-btn" class="w-full py-5 bg-teal-600 text-white rounded-2xl font-black text-xs uppercase tracking-widest hover:brightness-110 transition-all shadow-xl shadow-teal-600/20">
+                    Submit Reflection
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- AI Analysis Results Modal -->
+    <div id="analysis-modal" class="modal flex items-center justify-center p-6 bg-slate-900/60 backdrop-blur-xl fixed inset-0 z-[100] hidden">
+        <div class="pro-card p-10 bg-white max-w-2xl w-full relative shadow-3xl">
+            <button id="close-analysis-modal" class="absolute top-8 right-8 text-slate-400 hover:text-slate-900 transition-all">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            
+            <div class="flex items-center gap-6 mb-10">
+                <div class="w-20 h-20 rounded-[2rem] bg-teal-50 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-teal-600 text-4xl">psychology</span>
+                </div>
+                <div>
+                    <h3 id="analysis-sentiment" class="text-4xl font-black tracking-tighter text-slate-900 mb-1">Reflective</h3>
+                    <p class="text-teal-600 text-[10px] font-black uppercase tracking-widest">Neural Link Analysis</p>
+                </div>
+            </div>
+            
+            <div class="space-y-8">
+                <div class="p-8 bg-slate-50 rounded-[2.5rem] border border-slate-100">
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-3">Empathy Message</p>
+                    <p id="analysis-empathy" class="text-lg text-slate-700 font-medium italic leading-relaxed">"I see a strong person in front of me."</p>
+                </div>
+                
+                <div>
+                    <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-6 ml-2">Recommended Protocols</p>
+                    <div id="analysis-recommendations" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Recs injected here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/navbar.js?v=3"></script>
+    <script src="/js/dashboard.js?v=3"></script>
+    <!-- Failsafe Inline Script -->
+    <script>
+        window.addEventListener('load', () => {
+            const forceBtn = document.getElementById('force-camera-btn');
+            const video = document.getElementById('video');
+            const container = document.getElementById('camera-container');
+
+            if (forceBtn && video) {
+                forceBtn.addEventListener('click', async () => {
+                    console.log("Emergency Lens Activation...");
+                    try {
+                        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                        video.srcObject = stream;
+                        await video.play();
+                        forceBtn.classList.add('hidden');
+                        container.classList.remove('hidden');
+                        console.log("Lens Force-Started Successfully.");
+                    } catch (err) {
+                        console.error("Emergency Failure:", err);
+                        alert("Camera Access Denied. \n\n1. Click the 'Lock' icon next to the URL.\n2. Set 'Camera' to 'Allow'.\n3. Refresh the page.");
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

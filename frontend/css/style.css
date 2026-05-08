@@ -1,0 +1,4 @@
+/* Custom styles that aren't handled by tailwind */
+body {
+    -webkit-font-smoothing: antialiased;
+}

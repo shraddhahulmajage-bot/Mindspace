@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Join Serene Narrative</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed-dim": "#efc373",
+            "surface-container-low": "#f5f4ef",
+            "on-secondary-container": "#155199",
+            "secondary-fixed-dim": "#c0d5ff",
+            "tertiary-fixed": "#fed07f",
+            "surface-bright": "#fbf9f5",
+            "surface-container-high": "#e9e8e3",
+            "on-primary": "#e2fffa",
+            "on-secondary": "#f8f8ff",
+            "on-surface": "#31332f",
+            "inverse-primary": "#7fe6db",
+            "tertiary": "#7b5913",
+            "on-surface-variant": "#5e605b",
+            "outline-variant": "#b2b2ad",
+            "error": "#a83836",
+            "on-tertiary-container": "#634500",
+            "background": "#fbf9f5",
+            "error-dim": "#67040d",
+            "tertiary-dim": "#6d4d05",
+            "primary-dim": "#005e57",
+            "on-secondary-fixed-variant": "#255ba3",
+            "on-primary-fixed": "#003e39",
+            "surface-variant": "#e3e3dc",
+            "surface-container": "#efeee9",
+            "surface-tint": "#006b64",
+            "secondary-dim": "#18539a",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#9e9d99",
+            "on-tertiary-fixed-variant": "#6e4f07",
+            "on-background": "#31332f",
+            "on-tertiary": "#fff8f1",
+            "primary-fixed-dim": "#71d7cd",
+            "on-tertiary-fixed": "#4b3400",
+            "primary-container": "#7fe6db",
+            "secondary-container": "#d6e3ff",
+            "on-primary-fixed-variant": "#005d57",
+            "surface": "#fbf9f5",
+            "secondary": "#295fa7",
+            "primary-fixed": "#7fe6db",
+            "on-secondary-fixed": "#003e7e",
+            "secondary-fixed": "#d6e3ff",
+            "error-container": "#fa746f",
+            "on-error-container": "#6e0a12",
+            "surface-container-highest": "#e3e3dc",
+            "inverse-surface": "#0e0e0d",
+            "surface-dim": "#dadad4",
+            "on-primary-container": "#00534d",
+            "on-error": "#fff7f6",
+            "tertiary-container": "#fed07f",
+            "primary": "#006b64",
+            "outline": "#7a7b76"
+          },
+          "borderRadius": {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+          "fontFamily": {
+            "headline": ["Plus Jakarta Sans"],
+            "body": ["Plus Jakarta Sans"],
+            "label": ["Plus Jakarta Sans"]
+          }
+        },
+      },
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+  <!-- TopAppBar -->
+  <header
+    class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl shadow-sm flex justify-between items-center px-6 py-4 w-full">
+    <div class="text-xl font-bold tracking-tight text-zinc-800">Serene Narrative</div>
+    <div class="flex items-center gap-4">
+      <button class="material-symbols-outlined text-zinc-500 hover:bg-zinc-100/50 transition-colors p-2 rounded-full"
+        data-icon="notifications">notifications</button>
+      <img alt="User profile settings" class="w-8 h-8 rounded-full"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVT1HzgFSVN-h3Oi9g87fWm7d8JyRU8G0Ji0-3QumfMMyDKiOoX0FDZuEGK-BF7IPHbxaRdlctfZUkWzhd1-az5zFLpBjaGwZSphqQn7LfdAYHKosqlk-bGhldZnUOvPeY5wZW0viCNdevJhoWp8ZzGHNJCxiFD4SiJrCRRWyT6_AS9i-i34oTTNWle41irMCkp4AuDDErCrEXDuh8ckf4EJZjEJPruIfuumUWi87pTtjOXkSB9JKGat5g0Jt0VDLQnxjA11AqthbB" />
+    </div>
+  </header>
+  <main class="flex-grow flex items-stretch pt-16">
+    <!-- Split Layout Wrapper -->
+    <div class="flex w-full min-h-screen">
+      <!-- Left Side: Visual Sanctuary (Suppressed Nav for Transactional focus) -->
+      <section class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-primary-container/30">
+        <div class="absolute inset-0 z-0">
+          <img class="w-full h-full object-cover"
+            data-alt="Dreamy sunlight filtering through a lush temperate forest with soft fog and organic textures, peaceful and ethereal atmosphere"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPYIX_8J8wbVaOGH6AbzTnLwwH-DXPl48x8jscuhEjGpPsic7A8FEG6B9zY9pWeTmQUmkBJ6sWgN4MGxYrpYPvYXIGkaL4yfWxwrpaHFEJ7ZA_EZ_6Zw7W_Nsq9sOGAKWpgJ3fYHHVdlGQz0f8eySkd2DPzcgzUKe7fN0Un9_CRWq_5lljX85C276cX2Rj7ZDff7eUzzNbNSve4jHi8oIhg_2ZMLzJy1wyGMgDEnDb2vEUgdaGog2_SB7BpYXmFbHh3qkQr8m2Ue7c" />
+        </div>
+        <!-- Glassmorphism Overlay Content -->
+        <div
+          class="relative z-10 w-full h-full flex flex-col justify-end p-20 bg-gradient-to-t from-primary/60 to-transparent">
+          <div class="p-8 backdrop-blur-xl bg-surface/10 rounded-xl border border-white/10">
+            <h1 class="text-white text-5xl font-extrabold tracking-tight mb-4">A gentle space for your thoughts.</h1>
+            <p class="text-on-primary text-xl leading-relaxed opacity-90 max-w-md">
+              Welcome back to your living sanctuary. Take a deep breath and reconnect with your journey.
+            </p>
+          </div>
+        </div>
+      </section>
+      <!-- Right Side: Interaction Canvas -->
+      <section class="w-full lg:w-1/2 flex items-center justify-center p-8 bg-surface">
+        <div class="w-full max-w-md space-y-10">
+          <!-- Header Section -->
+          <div class="text-center lg:text-left">
+            <h2 class="text-4xl font-extrabold text-on-surface tracking-tight mb-3">Begin your journey</h2>
+            <p class="text-on-surface-variant text-lg">Choose how you'd like to continue today.</p>
+          </div>
+          <!-- Auth Form Container -->
+          <div class="space-y-6">
+            <!-- Social Auth (Asymmetric Layout Hint) -->
+            <div class="grid grid-cols-2 gap-4">
+              <button
+                class="flex items-center justify-center gap-3 py-4 px-6 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined" data-icon="google">google</span>
+                <span class="font-semibold text-sm">Google</span>
+              </button>
+              <button
+                class="flex items-center justify-center gap-3 py-4 px-6 rounded-lg bg-surface-container-low hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined" data-icon="apple">ios</span>
+                <span class="font-semibold text-sm">Apple</span>
+              </button>
+            </div>
+            <div class="relative py-4">
+              <div class="absolute inset-0 flex items-center">
+                <div class="w-full border-t border-outline-variant/30"></div>
+              </div>
+              <div class="relative flex justify-center text-sm"><span class="px-4 bg-surface text-on-surface-variant">or
+                  use email</span></div>
+            </div>
+            <!-- Email Signup Form -->
+            <form id="auth-form" class="space-y-4">
+              <div id="signup-fields" class="space-y-2 hidden">
+                <label class="block text-sm font-semibold text-on-surface-variant ml-2">Full Name</label>
+                <input id="username"
+                  class="w-full px-6 py-4 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant"
+                  placeholder="Alex Rivers" type="text" />
+              </div>
+              <div class="space-y-2">
+                <label class="block text-sm font-semibold text-on-surface-variant ml-2">Email Address</label>
+                <input id="email"
+                  class="w-full px-6 py-4 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant"
+                  placeholder="alex@sanctuary.com" type="email" />
+              </div>
+              <div class="space-y-2">
+                <label class="block text-sm font-semibold text-on-surface-variant ml-2">Password</label>
+                <input id="password"
+                  class="w-full px-6 py-4 rounded-lg bg-surface-container-low border-none focus:ring-2 focus:ring-primary/20 text-on-surface placeholder:text-outline-variant"
+                  placeholder="••••••••" type="password" />
+              </div>
+              <button id="submit-btn"
+                class="w-full py-5 rounded-full bg-primary text-on-primary font-bold text-lg shadow-lg shadow-primary/20 hover:bg-primary-dim transition-all active:scale-[0.98]"
+                type="submit">
+                Get Started
+              </button>
+            </form>
+            <div id="status-message" class="hidden p-4 rounded-2xl text-center font-bold text-sm"></div>
+          </div>
+          <!-- Footer Links within Canvas -->
+          <div class="pt-4 text-center">
+            <p class="text-on-surface-variant">
+              Already have an account?
+              <a class="text-primary font-bold hover:underline" href="#">Sign In</a>
+            </p>
+          </div>
+          <!-- Emergency Resources (Bento Style Minor Card) -->
+          <div class="bg-error-container/10 p-6 rounded-lg border-none">
+            <div class="flex gap-4">
+              <span class="material-symbols-outlined text-error" data-icon="emergency">emergency</span>
+              <div>
+                <h4 class="text-error font-bold text-sm mb-1 uppercase tracking-wider">Immediate Support</h4>
+                <p class="text-on-surface-variant text-xs leading-relaxed">
+                  If you are in immediate danger, please contact your local emergency services or a crisis hotline
+                  immediately.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="w-full mt-auto py-8 bg-zinc-50 border-t border-zinc-200/15">
+    <div
+      class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+      <p class="text-zinc-400 text-xs max-w-2xl leading-relaxed">
+        © 2024 Serene Narrative. If you are in immediate danger, please contact your local emergency services or a
+        crisis hotline immediately.
+      </p>
+      <div class="flex gap-6">
+        <a class="text-zinc-400 hover:text-teal-500 transition-opacity opacity-80 hover:opacity-100 text-xs"
+          href="#">Privacy Policy</a>
+        <a class="text-zinc-400 hover:text-teal-500 transition-opacity opacity-80 hover:opacity-100 text-xs"
+          href="#">Terms of Service</a>
+        <a class="text-zinc-400 hover:text-teal-500 transition-opacity opacity-80 hover:opacity-100 text-xs"
+          href="#">Emergency Resources</a>
+      </div>
+    </div>
+  </footer>
+  <script src="/js/auth.js"></script>
+</body>
+
+</html>

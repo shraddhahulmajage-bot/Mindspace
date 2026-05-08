@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mindspace | AI Therapy Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: url('https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=1920&q=80') no-repeat center center fixed; 
+            background-size: cover;
+            color: #1e293b; 
+            overflow: hidden; 
+        }
+        .glass-nav { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .pro-card { border: 1px solid rgba(255,255,255,0.3); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(40px); border-radius: 2.5rem; overflow: hidden; }
+        
+        .sidebar-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 100; opacity: 0; pointer-events: none; transition: all 0.3s ease; }
+        .sidebar-panel { position: fixed; top: 0; left: -320px; width: 320px; height: 100vh; background: white; z-index: 101; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 20px 0 60px -10px rgba(0,0,0,0.1); border-right: 1px solid rgba(0,0,0,0.05); }
+        .sidebar-open .sidebar-overlay { opacity: 1; pointer-events: auto; }
+        .sidebar-open .sidebar-panel { left: 0; }
+        
+        .nav-item { display: flex; items-center: center; gap: 1rem; padding: 1rem 1.5rem; border-radius: 1rem; transition: all 0.2s; font-size: 0.875rem; font-weight: 600; color: #64748b; }
+        .nav-item:hover { background: #f1f5f9; color: #0d9488; }
+        .nav-item.active { background: #0d9488; color: white; box-shadow: 0 10px 20px -5px rgba(13, 148, 136, 0.3); }
+
+        .chat-container { height: calc(100vh - 180px); }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .badge-pulse { animation: badge-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes badge-pop { 0% { transform: scale(0.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body class="selection:bg-teal-100">
+    <!-- Professional Sidebar Menu -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar-panel" class="sidebar-panel flex flex-col">
+        <div class="p-8 border-b border-slate-50 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-teal-600 flex items-center justify-center shadow-lg shadow-teal-600/20">
+                    <span class="material-symbols-outlined text-white">spa</span>
+                </div>
+                <span class="text-xl font-black tracking-tighter text-slate-900">Mindspace</span>
+            </div>
+            <button id="close-sidebar" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center transition-all">
+                <span class="material-symbols-outlined text-slate-400 text-lg">close</span>
+            </button>
+        </div>
+        <div class="flex-grow p-6 space-y-2">
+            <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 ml-2">Core Portals</p>
+            <a href="/dashboard" class="nav-item"><span class="material-symbols-outlined">dashboard</span> Dashboard</a>
+            <a href="/journal" class="nav-item"><span class="material-symbols-outlined">auto_stories</span> Journaling</a>
+            <a href="/tools" class="nav-item"><span class="material-symbols-outlined">grid_view</span> Wellness Sanctuary</a>
+            <a href="/chat" class="nav-item active"><span class="material-symbols-outlined">smart_toy</span> AI Therapy</a>
+            <div class="pt-8">
+                <p class="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-4 ml-2">Personal Growth</p>
+                <a href="/quiz" class="nav-item"><span class="material-symbols-outlined">psychology_alt</span> Resilience Quiz</a>
+            </div>
+        </div>
+        <div class="p-6 border-t border-slate-50">
+            <button class="w-full flex items-center gap-3 p-4 rounded-2xl bg-slate-900 text-white text-xs font-black uppercase tracking-widest logout-btn">
+                <span class="material-symbols-outlined text-sm">logout</span> Secure Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Top Navigation -->
+    <header class="fixed top-0 w-full z-50 glass-nav">
+        <div class="flex justify-between items-center px-8 py-3 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-6">
+                <button id="open-sidebar" class="w-10 h-10 rounded-xl hover:bg-slate-50/50 flex items-center justify-center group transition-all">
+                    <span class="material-symbols-outlined text-slate-900 group-hover:scale-110 transition-transform">menu</span>
+                </button>
+                <a href="/dashboard" class="flex items-center gap-2 group">
+                    <span class="text-xl font-black tracking-tighter text-slate-900">Mindspace</span>
+                </a>
+            </div>
+            <a href="tel:988" class="bg-red-50/80 backdrop-blur-md text-red-600 px-5 py-2 rounded-full text-[9px] font-black uppercase tracking-widest border border-red-100 hover:bg-red-100 transition-all">SOS 988</a>
+        </div>
+    </header>
+
+    <main class="pt-24 pb-0 px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 h-[calc(100vh-120px)]">
+        <!-- Chat Area -->
+        <div class="lg:col-span-8 pro-card shadow-2xl overflow-hidden flex flex-col relative bg-white/60">
+            <div class="p-6 border-b border-white/20 flex items-center justify-between bg-white/40">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 bg-teal-600 rounded-2xl flex items-center justify-center shadow-lg shadow-teal-600/20"><span class="material-symbols-outlined text-white">smart_toy</span></div>
+                    <div>
+                        <h2 class="text-sm font-black uppercase tracking-widest text-slate-900">Mindspace AI Companion</h2>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 bg-teal-500 rounded-full animate-pulse shadow-[0_0_10px_#14b8a6]"></span>
+                            <span class="text-[9px] font-black uppercase tracking-widest text-teal-600">Neural Sync: Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="chat-messages" class="flex-grow overflow-y-auto p-8 space-y-6 custom-scrollbar"></div>
+            <div class="p-6 bg-white/60 border-t border-white/20 relative z-10">
+                <div class="flex items-center gap-4 bg-white p-2 pl-6 rounded-2xl border border-slate-200 focus-within:border-teal-600 transition-all shadow-sm">
+                    <input type="text" id="chat-input" class="flex-grow bg-transparent border-none p-0 py-3 text-sm font-medium focus:ring-0 placeholder:text-slate-300" placeholder="Share your thoughts freely...">
+                    <div class="flex items-center gap-2 pr-2">
+                        <button id="voice-btn" class="w-12 h-12 rounded-xl flex items-center justify-center text-slate-400 hover:bg-slate-50 hover:text-teal-600 transition-all">
+                            <span class="material-symbols-outlined">mic</span>
+                        </button>
+                        <button id="send-btn" class="w-12 h-12 bg-teal-600 text-white rounded-xl flex items-center justify-center shadow-lg shadow-teal-600/20"><span class="material-symbols-outlined">send</span></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar: Own Voice & Badges -->
+        <div class="lg:col-span-4 flex flex-col gap-6">
+            <!-- User Profile (Own Voice) -->
+            <div class="pro-card p-8 bg-white/90 shadow-xl flex items-center gap-6">
+                <div class="relative">
+                    <img src="https://i.pravatar.cc/150?u=mindspace_user" class="w-20 h-20 rounded-[2rem] object-cover shadow-lg border-2 border-white">
+                    <div class="absolute -bottom-2 -right-2 w-8 h-8 bg-teal-600 rounded-xl flex items-center justify-center text-white border-2 border-white">
+                        <span class="material-symbols-outlined text-xs">mic_external_on</span>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black tracking-tighter text-slate-900">Your Voice</h3>
+                    <p id="sentiment-status" class="text-[9px] font-black uppercase tracking-widest text-slate-400">Analysing Frequency...</p>
+                    <div class="flex gap-1 mt-2">
+                        <div class="w-1 h-1 bg-teal-600 rounded-full"></div>
+                        <div class="w-1 h-1 bg-teal-600 rounded-full opacity-60"></div>
+                        <div class="w-1 h-1 bg-teal-600 rounded-full opacity-30"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievement Badges -->
+            <div class="pro-card p-8 bg-slate-900/95 text-white shadow-2xl flex-grow flex flex-col">
+                <div class="flex items-center justify-between mb-8">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-teal-400">verified_user</span>
+                        <h3 class="text-xs font-black uppercase tracking-widest">Resilience Badges</h3>
+                    </div>
+                    <span id="badge-count" class="text-[10px] font-black bg-white/10 px-2 py-0.5 rounded-full">0/4</span>
+                </div>
+
+                <div id="badge-grid" class="grid grid-cols-2 gap-4 flex-grow">
+                    <!-- Badge 1: Self-Aware -->
+                    <div id="badge-aware" class="p-4 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-center opacity-20 grayscale transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl mb-2 text-blue-400">visibility</span>
+                        <p class="text-[8px] font-black uppercase tracking-widest">Self-Aware</p>
+                    </div>
+                    <!-- Badge 2: Resilient -->
+                    <div id="badge-resilient" class="p-4 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-center opacity-20 grayscale transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl mb-2 text-teal-400">shield</span>
+                        <p class="text-[8px] font-black uppercase tracking-widest">Resilient</p>
+                    </div>
+                    <!-- Badge 3: Optimistic -->
+                    <div id="badge-optimistic" class="p-4 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-center opacity-20 grayscale transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl mb-2 text-amber-400">sunny</span>
+                        <p class="text-[8px] font-black uppercase tracking-widest">Optimistic</p>
+                    </div>
+                    <!-- Badge 4: Brave -->
+                    <div id="badge-brave" class="p-4 rounded-3xl bg-white/5 border border-white/10 flex flex-col items-center justify-center text-center opacity-20 grayscale transition-all duration-500">
+                        <span class="material-symbols-outlined text-3xl mb-2 text-rose-400">favorite</span>
+                        <p class="text-[8px] font-black uppercase tracking-widest">Deep Seeker</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-8 border-t border-white/10">
+                    <button id="generate-chat-report" class="w-full py-4 bg-teal-600 hover:bg-teal-500 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all">
+                        Generate Insight Report
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>

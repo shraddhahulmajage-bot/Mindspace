@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Mindspace | Your Living Sanctuary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#006b64",
+                        "primary-dim": "#00534d",
+                        secondary: "#295fa7",
+                        tertiary: "#7b5913",
+                        background: "#fbf9f5",
+                        surface: "#ffffff",
+                        "surface-container": "#f5f4ef",
+                        "on-surface": "#1e211e",
+                        "on-surface-variant": "#5e605b",
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        lg: "2rem",
+                        xl: "3rem",
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #fbf9f5; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.3); }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+    </style>
+</head>
+<body class="text-on-surface selection:bg-primary/20">
+    <div class="min-h-screen flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Left Section: Visual Storytelling -->
+        <section class="lg:w-7/12 relative hidden lg:flex items-center justify-center p-12 overflow-hidden bg-[#e0e7e1]">
+            <!-- Decorative Elements -->
+            <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-3xl animate-pulse" style="animation-delay: 2s;"></div>
+            
+            <div class="relative z-10 w-full max-w-2xl space-y-12">
+                <div class="space-y-6">
+                    <div class="w-16 h-16 rounded-3xl bg-primary flex items-center justify-center shadow-xl shadow-primary/20">
+                        <span class="material-symbols-outlined text-white text-3xl">spa</span>
+                    </div>
+                    <h1 class="text-6xl font-extrabold tracking-tight text-zinc-900 leading-[1.1]">
+                        Healing begins with <span class="text-primary italic">conversation.</span>
+                    </h1>
+                    <p class="text-xl text-zinc-600 leading-relaxed max-w-lg">
+                        Step into Mindspace, an AI-powered sanctuary designed for your emotional growth and mental clarity.
+                    </p>
+                </div>
+
+                <!-- Testimonial/Feature Cards -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="glass-card p-6 rounded-3xl shadow-sm animate-float">
+                        <span class="material-symbols-outlined text-primary mb-3 block">psychology</span>
+                        <h4 class="font-bold text-lg mb-1">AI Companion</h4>
+                        <p class="text-sm text-zinc-500">Empathetic listening and real-time support, whenever you need it.</p>
+                    </div>
+                    <div class="glass-card p-6 rounded-3xl shadow-sm animate-float" style="animation-delay: 1s;">
+                        <span class="material-symbols-outlined text-secondary mb-3 block">auto_graph</span>
+                        <h4 class="font-bold text-lg mb-1">Deep Insights</h4>
+                        <p class="text-sm text-zinc-500">Track your emotional patterns and discover your path to balance.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background Image with mask -->
+            <div class="absolute inset-0 z-0 opacity-20">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=2560" class="w-full h-full object-cover grayscale" />
+            </div>
+        </section>
+
+        <!-- Right Section: Authentication Canvas -->
+        <section class="w-full lg:w-5/12 bg-white flex flex-col p-8 md:p-16 lg:p-20 justify-center relative overflow-y-auto">
+            
+            <div class="w-full max-w-md mx-auto space-y-10 relative z-10">
+                <!-- Branding Mobile Only -->
+                <div class="flex items-center gap-3 lg:hidden mb-8">
+                    <div class="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-white">spa</span>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight">Mindspace</span>
+                </div>
+
+                <!-- Toggle Headers -->
+                <div class="space-y-2">
+                    <h2 id="auth-title" class="text-4xl font-extrabold tracking-tight text-zinc-900">Welcome back</h2>
+                    <p id="auth-subtitle" class="text-zinc-500 text-lg">Continue your journey to emotional wellness.</p>
+                </div>
+
+                <!-- Auth Tabs -->
+                <div class="flex p-1 bg-zinc-100 rounded-2xl w-full">
+                    <button id="tab-login" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm transition-all bg-white shadow-sm text-primary">Login</button>
+                    <button id="tab-signup" class="flex-1 py-3 px-4 rounded-xl font-bold text-sm transition-all text-zinc-500 hover:text-zinc-800">Sign Up</button>
+                </div>
+
+                <!-- Auth Form -->
+                <form id="auth-form" class="space-y-5">
+                    <!-- Signup Fields (Hidden initially) -->
+                    <div id="signup-fields" class="space-y-5 hidden">
+                        <div class="space-y-1.5">
+                            <label class="text-sm font-bold text-zinc-700 ml-1">Full Name</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-xl">person</span>
+                                <input id="username" type="text" placeholder="John Doe" 
+                                    class="w-full pl-12 pr-6 py-4 rounded-2xl border-zinc-200 bg-zinc-50 focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all outline-none border-0 ring-1 ring-zinc-200" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-sm font-bold text-zinc-700 ml-1">Email Address</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-xl">alternate_email</span>
+                            <input id="email" type="email" placeholder="name@example.com" 
+                                class="w-full pl-12 pr-6 py-4 rounded-2xl border-zinc-200 bg-zinc-50 focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all outline-none border-0 ring-1 ring-zinc-200" />
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex justify-between items-center ml-1">
+                            <label class="text-sm font-bold text-zinc-700">Password</label>
+                            <a id="forgot-password" href="#" class="text-xs font-bold text-primary hover:underline">Forgot?</a>
+                        </div>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-zinc-400 text-xl">lock</span>
+                            <input id="password" type="password" placeholder="••••••••" 
+                                class="w-full pl-12 pr-6 py-4 rounded-2xl border-zinc-200 bg-zinc-50 focus:bg-white focus:ring-4 focus:ring-primary/10 transition-all outline-none border-0 ring-1 ring-zinc-200" />
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="w-full py-5 rounded-2xl bg-zinc-900 text-white font-bold text-lg hover:bg-zinc-800 transition-all shadow-xl shadow-zinc-200 active:scale-[0.98]">
+                        Login
+                    </button>
+                </form>
+
+                <!-- Status Messages -->
+                <div id="status-message" class="hidden p-4 rounded-2xl text-center font-bold text-sm"></div>
+
+                <!-- Footer Info -->
+                <div class="pt-8 text-center space-y-6">
+                    <p id="toggle-text" class="text-zinc-500 text-sm">
+                        Don't have an account? <button id="toggle-auth-btn" class="text-primary font-bold hover:underline">Create account</button>
+                    </p>
+                    
+                    <div class="flex items-center gap-4 py-4">
+                        <div class="h-px flex-1 bg-zinc-100"></div>
+                        <span class="text-[10px] uppercase font-bold text-zinc-400 tracking-widest">In Crisis?</span>
+                        <div class="h-px flex-1 bg-zinc-100"></div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-error/5 border border-error/10 flex items-center gap-4 text-left">
+                        <span class="material-symbols-outlined text-error text-2xl">contact_emergency</span>
+                        <div>
+                            <p class="text-xs font-bold text-error uppercase mb-0.5">Need immediate help?</p>
+                            <p class="text-[10px] text-zinc-500 leading-tight">Call AASRA India Helpline at <a href="tel:+919820466726" class="font-bold underline">+91 9820466726</a> (24/7)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Small -->
+            <div class="mt-20 text-center lg:text-left">
+                <p class="text-[10px] text-zinc-400 uppercase tracking-widest">&copy; 2024 Mindspace Wellness. All rights reserved.</p>
+            </div>
+        </section>
+    </div>
+
+    <script src="/js/auth.js"></script>
+</body>
+</html>
